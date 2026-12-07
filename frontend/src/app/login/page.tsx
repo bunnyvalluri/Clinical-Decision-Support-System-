@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Activity,
-  AlertCircle,
   ArrowRight,
   CheckCircle2,
   ChevronRight,
@@ -14,18 +13,14 @@ import {
   Eye,
   EyeOff,
   HeartPulse,
-  Key,
   Lock,
   Mail,
-  Shield,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   UserCheck,
   Users,
   Zap,
   Building2,
-  Globe2,
   Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -245,7 +240,7 @@ export default function LoginPage() {
         {/* Subtle Ambient Backdrops */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#f8fafc_1px,transparent_1px),linear-gradient(to_bottom,#f8fafc_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] pointer-events-none opacity-80" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#f8fafc_1px,transparent_1px),linear-gradient(to_bottom,#f8fafc_1px,transparent_1px)] bg-size-[2.5rem_2.5rem] pointer-events-none opacity-80" />
 
         {/* Top Branding */}
         <div className="relative z-10 space-y-4">
@@ -292,7 +287,7 @@ export default function LoginPage() {
           <div className="space-y-2">
             <h1 className="text-2xl xl:text-3xl font-black tracking-tight text-slate-950 leading-tight">
               Clinical Intelligence &amp;{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-teal-600 via-emerald-600 to-sky-600">
                 Diagnostic Sovereignty
               </span>
             </h1>
@@ -302,7 +297,7 @@ export default function LoginPage() {
           </div>
 
           {/* Real-time Telemetry Pulse Simulation Card */}
-          <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 p-4 shadow-sm space-y-3">
+          <div className="rounded-2xl border border-slate-200 bg-linear-to-br from-slate-50/90 via-white to-teal-50/30 p-4 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2.5 w-2.5">
@@ -323,7 +318,7 @@ export default function LoginPage() {
               <RealtimeEcgWaveform
                 heartRate={72}
                 theme="light"
-                className="!h-full !w-full !border-0 !rounded-none !bg-transparent !p-0"
+                className="h-full! w-full! border-0! rounded-none! bg-transparent! p-0!"
               />
               <div className="absolute right-3 top-2.5 z-10 flex items-center gap-1.5 text-[10px] font-mono text-teal-800 font-bold bg-white/90 px-2 py-0.5 rounded-md border border-teal-200 backdrop-blur-xs shadow-2xs pointer-events-none">
                 <HeartPulse className="h-3 w-3 animate-pulse text-rose-500" />
@@ -402,17 +397,17 @@ export default function LoginPage() {
       {/* ------------------------------------------------------------------ */}
       <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-between p-5 sm:p-10 xl:p-14 overflow-y-auto">
         {/* Top Navigation Bar */}
-        <div className="flex items-center justify-between pb-6 border-b border-slate-200/70">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-6 border-b border-slate-200/70">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-950 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-950 transition-colors whitespace-nowrap"
           >
-            <ArrowRight className="h-3.5 w-3.5 rotate-180 text-teal-600" />
+            <ArrowRight className="h-3.5 w-3.5 rotate-180 text-teal-600 shrink-0" />
             <span>Return to Hospital Portal</span>
           </Link>
 
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-mono font-medium text-slate-700 shadow-2xs">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[10px] sm:text-[11px] font-mono font-medium text-slate-700 shadow-2xs whitespace-nowrap">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span>Node 04 · US-East-2 · TLS 1.3 Strict</span>
           </div>
         </div>
@@ -443,31 +438,33 @@ export default function LoginPage() {
           </div>
 
           {/* Interactive Mode Segmented Switch */}
-          <div className="p-1 rounded-xl bg-slate-200/80 border border-slate-300/70 grid grid-cols-2 gap-1 text-xs select-none shadow-2xs">
+          <div className="p-1 rounded-xl bg-slate-200/80 border border-slate-300/70 grid grid-cols-2 gap-1 text-[11px] sm:text-xs select-none shadow-2xs">
             <button
               type="button"
               onClick={() => setActiveTab("credentials")}
-              className={`py-2 px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`py-2 px-2 sm:px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                 activeTab === "credentials"
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <Lock className="h-3.5 w-3.5 text-teal-600" />
+              <Lock className="h-3.5 w-3.5 text-teal-600 shrink-0" />
               <span>Enterprise Sign In</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("sandbox")}
-              className={`py-2 px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`py-2 px-2 sm:px-3 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                 activeTab === "sandbox"
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <Zap className="h-3.5 w-3.5 text-amber-500" />
-              <span>1-Click Sandbox (Instant)</span>
+              <Zap className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+              <span>
+                1-Click Sandbox <span className="hidden sm:inline">(Instant)</span>
+              </span>
             </button>
           </div>
 

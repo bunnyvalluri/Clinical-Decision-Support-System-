@@ -9,26 +9,13 @@ import {
   ShieldAlert,
   Clock,
   CheckCircle2,
-  Filter,
-  Trash2,
-  ExternalLink,
   Radio,
-  Server,
   Zap,
-  ShieldCheck,
   Download,
-  Volume2,
-  VolumeX,
-  Send,
-  MessageSquare,
-  Smartphone,
-  Check,
   Search,
-  Activity,
   Flame,
-  Layers,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -132,7 +119,6 @@ export default function AdminNotificationsPage() {
   const [filterChannel, setFilterChannel] = React.useState<string>("ALL");
   const [searchTerm, setSearchTerm] = React.useState<string>("");
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
-  const [soundEnabled, setSoundEnabled] = React.useState<boolean>(true);
   const [pulseCount, setPulseCount] = React.useState<number>(0);
   const [slaLatency, setSlaLatency] = React.useState<number>(42);
 
@@ -252,9 +238,11 @@ export default function AdminNotificationsPage() {
       sourceNode: "asgi-daphne-realtime",
     };
 
-    setNotifications((prev) => [newNotif, ...prev.slice(0, 49)]);
-    setPulseCount(isAlarm ? 10 : 5);
-    showToast(`🔔 Live alert received: ${newNotif.title}`);
+    queueMicrotask(() => {
+      setNotifications((prev) => [newNotif, ...prev.slice(0, 49)]);
+      setPulseCount(isAlarm ? 10 : 5);
+      showToast(`🔔 Live alert received: ${newNotif.title}`);
+    });
   }, [lastEvent]);
 
   // Operational Action 1: Mark All As Read
@@ -490,7 +478,7 @@ export default function AdminNotificationsPage() {
               ref={canvasRef}
               width={760}
               height={95}
-              className="w-full h-[95px] block"
+              className="w-full h-23.75 block"
             />
           </CardContent>
         </Card>

@@ -24,7 +24,7 @@ export const LoopRunTimeline: React.FC<LoopRunTimelineProps> = ({ steps }) => {
         {steps.map((s) => (
           <div key={s.id} className="relative">
             <span
-              className={`absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full ring-4 ${
+              className={`absolute -left-7.75 top-1 w-3.5 h-3.5 rounded-full ring-4 ${
                 s.status === "success"
                   ? "bg-emerald-500 ring-emerald-100"
                   : s.status === "running"

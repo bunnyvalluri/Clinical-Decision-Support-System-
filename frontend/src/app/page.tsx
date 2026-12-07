@@ -8,50 +8,24 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowRight,
-  Award,
-  BarChart2,
-  BookOpen,
   Brain,
-  Building2,
-  Calendar,
   Check,
   CheckCircle2,
-  Clock,
   Copy,
   Cpu,
   Database,
-  ExternalLink,
-  Eye,
-  FileCheck,
   FileText,
-  Fingerprint,
-  Gauge,
-  Heart,
   HeartPulse,
-  HelpCircle,
-  Info,
-  Layers,
-  Lock,
-  Play,
   Radio,
-  RefreshCw,
   RotateCcw,
   Server,
-  Shield,
-  ShieldAlert,
   ShieldCheck,
   Sliders,
   Sparkles,
   Stethoscope,
-  Terminal,
-  TrendingUp,
-  UserCheck,
-  Users,
-  Workflow,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { PublicNavbar, PublicFooter } from "@/components/layout";
 import { RealtimeEcgWaveform } from "@/components/clinical/RealtimeEcgWaveform";
 
@@ -254,12 +228,24 @@ const HERO_CLINICIANS = [
 ];
 
 export default function LandingPage() {
-  // Rotating Hero Clinician Photo Carousel (cycles every 2 seconds)
+  // Rotating Hero Clinician Photo Carousel (cycles every 2 seconds with synchronized RGB glitch)
   const [activeClinicianIndex, setActiveClinicianIndex] = useState(0);
+  const [isGlitching, setIsGlitching] = useState(false);
+
+  const triggerClinicianSwap = (nextOrUpdater: number | ((prev: number) => number)) => {
+    setIsGlitching(true);
+    setActiveClinicianIndex(nextOrUpdater);
+  };
+
+  useEffect(() => {
+    if (!isGlitching) return;
+    const timeout = setTimeout(() => setIsGlitching(false), 280);
+    return () => clearTimeout(timeout);
+  }, [isGlitching]);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveClinicianIndex((prev) => (prev + 1) % HERO_CLINICIANS.length);
+      triggerClinicianSwap((prev) => (prev + 1) % HERO_CLINICIANS.length);
     }, 2000);
     return () => clearInterval(timer);
   }, []);
@@ -458,7 +444,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
       {/* 2. Hero Section: Clinical Decision Support Platform */}
       <section className="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24 border-b border-slate-200/80 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(13,148,136,0.08),rgba(2,132,199,0.04),transparent)]">
         {/* Subtle decorative clinical grid background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_70%,transparent_100%)] pointer-events-none opacity-40 -z-10" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-size-[3.5rem_3.5rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_30%,#000_70%,transparent_100%)] pointer-events-none opacity-40 -z-10" />
 
         <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -556,16 +542,16 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                     </span>
                   </div>
 
-                  {/* Doctor Image Frame with 2-Second Rotating Photos */}
+                  {/* Doctor Image Frame with 2-Second Rotating Photos & Synchronized RGB Glitch */}
                   <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-slate-100 border border-slate-200 shadow-inner group">
                     {HERO_CLINICIANS.map((clinician, idx) => {
                       const isActive = idx === activeClinicianIndex;
                       return (
                         <div
                           key={clinician.name}
-                          className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                          className={`absolute inset-0 ${
                             isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                          }`}
+                          } ${isActive && isGlitching ? "animate-rgb-glitch-main" : ""}`}
                         >
                           <Image
                             src={clinician.image}
@@ -578,6 +564,38 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                         </div>
                       );
                     })}
+
+                    {/* RGB Chromatic Aberration Glitch Layers */}
+                    {isGlitching && (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 z-15 pointer-events-none mix-blend-screen opacity-75 animate-rgb-glitch-red"
+                          style={{ filter: "drop-shadow(-4px 0 0 rgba(255, 0, 80, 0.85)) saturate(1.8)" }}
+                        >
+                          <Image
+                            src={HERO_CLINICIANS[activeClinicianIndex].image}
+                            alt=""
+                            width={600}
+                            height={600}
+                            className="w-full h-full object-cover object-center"
+                          />
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 z-15 pointer-events-none mix-blend-screen opacity-75 animate-rgb-glitch-cyan"
+                          style={{ filter: "drop-shadow(4px 0 0 rgba(0, 240, 255, 0.85)) saturate(1.8)" }}
+                        >
+                          <Image
+                            src={HERO_CLINICIANS[activeClinicianIndex].image}
+                            alt=""
+                            width={600}
+                            height={600}
+                            className="w-full h-full object-cover object-center"
+                          />
+                        </div>
+                      </>
+                    )}
 
                     {/* Non-obstructive mini telemetry HUD badge - Pure Light */}
                     <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 flex items-center gap-2 shadow-md z-20">
@@ -593,7 +611,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                         <button
                           key={idx}
                           type="button"
-                          onClick={() => setActiveClinicianIndex(idx)}
+                          onClick={() => triggerClinicianSwap(idx)}
                           className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                             idx === activeClinicianIndex
                               ? "w-4 bg-teal-600"
@@ -606,7 +624,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   </div>
 
                   {/* Attending Physician Profile Banner */}
-                  <div className="p-3 rounded-xl bg-white text-slate-900 flex items-center justify-between border border-slate-200 shadow-xs transition-all duration-300">
+                  <div className="p-3 rounded-xl bg-white text-slate-900 flex items-center justify-between gap-3 border border-slate-200 shadow-xs transition-all duration-300">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="h-9 w-9 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs transition-all duration-300">
                         {HERO_CLINICIANS[activeClinicianIndex].initials}
@@ -620,7 +638,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                             {HERO_CLINICIANS[activeClinicianIndex].role}
                           </span>
                         </div>
-                        <span className="text-[10px] text-slate-500 block truncate transition-all duration-300">
+                        <span className="text-[10px] text-slate-500 block leading-snug transition-all duration-300">
                           {HERO_CLINICIANS[activeClinicianIndex].title}
                         </span>
                       </div>
@@ -714,7 +732,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
           </div>
 
           {/* Presets Segmented Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2 p-1.5 bg-slate-100/90 rounded-2xl max-w-3xl mx-auto border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2 p-1.5 bg-slate-100/90 rounded-2xl max-w-5xl mx-auto border border-slate-200">
             {PRESETS.map((preset, idx) => {
               const active = activePresetIndex === idx;
               return (
@@ -725,13 +743,13 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                     setActivePresetIndex(idx);
                     setVitals(preset.vitals);
                   }}
-                  className={`inline-flex items-center justify-between sm:justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     active
                       ? "bg-white text-slate-900 shadow-xs border border-slate-200 font-bold"
                       : "text-slate-600 hover:text-slate-900 hover:bg-white/60 border border-transparent"
                   }`}
                 >
-                  <span className="truncate">{preset.name}</span>
+                  <span className="text-left leading-tight">{preset.name}</span>
                   <span
                     className={`text-[9px] sm:text-[10px] font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded-md border shrink-0 ${preset.badgeColor}`}
                   >
@@ -933,7 +951,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   <div className="space-y-1.5">
                     <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200/50">
                       <div
-                        className={`h-full transition-all duration-300 rounded-full bg-gradient-to-r ${simulationResult.tierColor}`}
+                        className={`h-full transition-all duration-300 rounded-full bg-linear-to-r ${simulationResult.tierColor}`}
                         style={{ width: `${simulationResult.probability}%` }}
                       />
                     </div>
@@ -1071,7 +1089,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
           </div>
 
           {/* Role Navigation Selector Tabs */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-w-5xl mx-auto">
             {CLINICAL_ROLES_DATA.map((role, idx) => {
               const active = activeRoleIndex === idx;
               const Icon = role.icon;
@@ -1080,21 +1098,14 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   key={role.id}
                   type="button"
                   onClick={() => setActiveRoleIndex(idx)}
-                  className={`inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer border ${
+                  className={`inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                     active
                       ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
                   }`}
                 >
-                  <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${active ? "text-teal-400" : "text-teal-600"} shrink-0`} />
-                  <span className="truncate">{role.title}</span>
-                  <span
-                    className={`text-[8px] sm:text-[9px] font-mono font-bold px-1 sm:px-1.5 py-0.2 sm:py-0.5 rounded shrink-0 hidden xs:inline ${
-                      active ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600"
-                    }`}
-                  >
-                    {role.code}
-                  </span>
+                  <Icon className={`h-4 w-4 ${active ? "text-teal-400" : "text-teal-600"} shrink-0`} />
+                  <span className="text-center leading-tight">{role.title}</span>
                 </button>
               );
             })}
@@ -1124,7 +1135,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                           {role.badge}
                         </span>
                       </div>
-                      <p className="text-[10px] sm:text-xs text-slate-500 font-mono mt-1 sm:mt-0.5 leading-tight break-words">
+                      <p className="text-[10px] sm:text-xs text-slate-500 font-mono mt-1 sm:mt-0.5 leading-tight wrap-break-word">
                         Role: {role.code} • SLA: {role.sla}
                       </p>
                     </div>
@@ -1232,7 +1243,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   key={idx}
                   className="flex items-start gap-3.5 sm:gap-5 p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white shadow-xs hover:shadow-lg hover:border-teal-300 hover:-translate-y-0.5 transition-all relative overflow-hidden"
                 >
-                  <span className="absolute top-3 sm:top-4 right-4 sm:right-5 text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-slate-100/90 select-none">
+                  <span className="absolute top-3 sm:top-4 right-4 sm:right-5 text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-slate-200/80 select-none">
                     {item.step}
                   </span>
                   <div
@@ -1240,8 +1251,8 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   >
                     <Icon className={`h-5 w-5 sm:h-6 sm:w-6 ${item.ic}`} />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-slate-950 text-sm sm:text-base mb-1">{item.title}</h3>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-slate-950 text-sm sm:text-base mb-1 pr-10">{item.title}</h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
@@ -1267,7 +1278,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 text-left">
             {[
               {
                 badge: "PostgreSQL 16",
@@ -1433,15 +1444,15 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between py-2.5 sm:py-3.5 border-b border-slate-200/80 last:border-0"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3 py-2.5 sm:py-3.5 border-b border-slate-200/80 last:border-0"
                 >
                   <div className="flex items-center gap-2.5 sm:gap-3">
-                    <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded-md border ${item.color}`}>
+                    <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded-md border shrink-0 ${item.color}`}>
                       {item.badge}
                     </span>
                     <span className="text-xs sm:text-sm font-bold text-slate-900">{item.role}</span>
                   </div>
-                  <span className="text-[11px] sm:text-xs text-slate-500 font-mono hidden sm:block">{item.access}</span>
+                  <span className="text-[11px] sm:text-xs text-slate-500 font-mono pl-8 sm:pl-0">{item.access}</span>
                 </div>
               ))}
             </div>
@@ -1525,7 +1536,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   key={i}
                   className="p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2 hover:shadow-md hover:border-teal-300 hover:-translate-y-0.5 transition-all"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${card.cc}`}>
                       {card.code}
                     </span>
@@ -1584,6 +1595,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
               >
                 <button
                   type="button"
+                  aria-expanded={openFaq === idx}
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                   className="w-full px-4 sm:px-6 py-3 sm:py-4.5 text-left flex items-center justify-between font-bold text-slate-950 hover:text-teal-700 transition-colors cursor-pointer gap-3 sm:gap-4 text-xs sm:text-base"
                 >
@@ -1599,7 +1611,7 @@ Attending Physician: ${HERO_CLINICIANS[activeClinicianIndex].name}, ${HERO_CLINI
                   </span>
                 </button>
                 {openFaq === idx && (
-                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-3 sm:pt-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
                     {item.a}
                   </div>
                 )}

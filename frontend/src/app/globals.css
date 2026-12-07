@@ -168,7 +168,6 @@ body {
 /* Horizontal Scroll Snap Affordance for Mobile Tabs & Tables */
 .snap-x-mandatory {
   scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
 }
 .snap-center {
   scroll-snap-align: center;
@@ -183,7 +182,6 @@ body {
 }
 .no-scrollbar {
   -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 /* Fluid Heading Typography (scales smoothly between 320px and 1920px) */
@@ -217,5 +215,86 @@ body {
 /* ==========================================================================
    Mobile Floating Bottom Navigation Active Spring Transitions
    ========================================================================== */
+
+/* Synchronized RGB Glitch Transition for Hero Clinician Carousel */
+@keyframes rgb-glitch-main {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    filter: contrast(1.15) saturate(1.2);
+  }
+  20% {
+    transform: translate3d(-4px, 1px, 0) skewX(-2deg);
+    clip-path: inset(12% 0 58% 0);
+  }
+  45% {
+    transform: translate3d(4px, -1px, 0) skewX(2deg);
+    clip-path: inset(48% 0 18% 0);
+  }
+  70% {
+    transform: translate3d(-2px, 0, 0) skewX(-1deg);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: contrast(1) saturate(1);
+  }
+}
+
+@keyframes rgb-glitch-red {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    opacity: 0.75;
+    transform: translate3d(-7px, -2px, 0);
+    clip-path: inset(18% 0 45% 0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(6px, 2px, 0);
+    clip-path: inset(52% 0 14% 0);
+  }
+  80% {
+    opacity: 0.3;
+    transform: translate3d(-3px, 0, 0);
+    clip-path: inset(8% 0 72% 0);
+  }
+}
+
+@keyframes rgb-glitch-cyan {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    opacity: 0.75;
+    transform: translate3d(7px, 2px, 0);
+    clip-path: inset(56% 0 12% 0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(-6px, -2px, 0);
+    clip-path: inset(14% 0 48% 0);
+  }
+  80% {
+    opacity: 0.3;
+    transform: translate3d(3px, 0, 0);
+    clip-path: inset(68% 0 10% 0);
+  }
+}
+
+.animate-rgb-glitch-main {
+  animation: rgb-glitch-main 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rgb-glitch-red {
+  animation: rgb-glitch-red 280ms steps(2, end) both;
+}
+
+.animate-rgb-glitch-cyan {
+  animation: rgb-glitch-cyan 280ms steps(2, end) both;
+}
+
 
 

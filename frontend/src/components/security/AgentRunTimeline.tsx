@@ -37,7 +37,7 @@ export const AgentRunTimeline: React.FC<AgentRunTimelineProps> = ({ events }) =>
         {events.map((evt) => (
           <div key={evt.id} className="relative group">
             <span
-              className={`absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full ring-4 ${getDotClass(
+              className={`absolute -left-7.75 top-1 w-3.5 h-3.5 rounded-full ring-4 ${getDotClass(
                 evt.status
               )}`}
             />

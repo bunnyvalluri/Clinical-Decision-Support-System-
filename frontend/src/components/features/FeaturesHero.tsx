@@ -2,27 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
-  Heart,
   Activity,
   ShieldCheck,
-  Sparkles,
-  ChevronRight,
   Cpu,
-  TrendingUp,
   Layers,
   Zap,
-  Radio,
-  UserCheck,
-  Sliders,
-  AlertTriangle,
-  Stethoscope,
-  CheckCircle2,
   Clock,
   Gauge,
-  Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RealtimeEcgWaveform } from "@/components/clinical/RealtimeEcgWaveform";
@@ -181,11 +169,23 @@ const HERO_CLINICIANS = [
 export function FeaturesHero() {
   const [selectedPatientIdx, setSelectedPatientIdx] = useState<number>(0);
   const [activeClinicianIndex, setActiveClinicianIndex] = useState(0);
+  const [isGlitching, setIsGlitching] = useState(false);
 
-  // Auto-rotate hero clinician photo every 2 seconds
+  const triggerClinicianSwap = (nextOrUpdater: number | ((prev: number) => number)) => {
+    setIsGlitching(true);
+    setActiveClinicianIndex(nextOrUpdater);
+  };
+
+  useEffect(() => {
+    if (!isGlitching) return;
+    const timeout = setTimeout(() => setIsGlitching(false), 280);
+    return () => clearTimeout(timeout);
+  }, [isGlitching]);
+
+  // Auto-rotate hero clinician photo every 2 seconds with synchronized RGB glitch
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveClinicianIndex((prev) => (prev + 1) % HERO_CLINICIANS.length);
+      triggerClinicianSwap((prev) => (prev + 1) % HERO_CLINICIANS.length);
     }, 2000);
     return () => clearInterval(timer);
   }, []);
@@ -202,7 +202,7 @@ export function FeaturesHero() {
   return (
     <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(13,148,136,0.08),rgba(2,132,199,0.04),transparent)] border-b border-slate-200/80">
       {/* Background medical grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_70%,transparent_100%)] pointer-events-none opacity-40 -z-10" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-size-[3.5rem_3.5rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_30%,#000_70%,transparent_100%)] pointer-events-none opacity-40 -z-10" />
 
       <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -227,7 +227,7 @@ export function FeaturesHero() {
             <div className="space-y-2">
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-tight sm:leading-[1.08]">
                 Comprehensive{" "}
-                <span className="bg-gradient-to-r from-teal-700 via-emerald-600 to-cyan-700 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-teal-700 via-emerald-600 to-cyan-700 bg-clip-text text-transparent">
                   Clinical Intelligence
                 </span>
               </h1>
@@ -334,16 +334,16 @@ export function FeaturesHero() {
                   </span>
                 </div>
 
-                {/* Doctor Image Frame with 2-Second Rotating Photos */}
+                {/* Doctor Image Frame with 2-Second Rotating Photos & Synchronized RGB Glitch */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-slate-100 border border-slate-200 shadow-inner group">
                   {HERO_CLINICIANS.map((clinician, idx) => {
                     const isActive = idx === activeClinicianIndex;
                     return (
                       <div
                         key={clinician.name}
-                        className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                        className={`absolute inset-0 ${
                           isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                        }`}
+                        } ${isActive && isGlitching ? "animate-rgb-glitch-main" : ""}`}
                       >
                         <Image
                           src={clinician.image}
@@ -356,6 +356,38 @@ export function FeaturesHero() {
                       </div>
                     );
                   })}
+
+                  {/* RGB Chromatic Aberration Glitch Layers */}
+                  {isGlitching && (
+                    <>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 z-15 pointer-events-none mix-blend-screen opacity-75 animate-rgb-glitch-red"
+                        style={{ filter: "drop-shadow(-4px 0 0 rgba(255, 0, 80, 0.85)) saturate(1.8)" }}
+                      >
+                        <Image
+                          src={HERO_CLINICIANS[activeClinicianIndex].image}
+                          alt=""
+                          width={600}
+                          height={600}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 z-15 pointer-events-none mix-blend-screen opacity-75 animate-rgb-glitch-cyan"
+                        style={{ filter: "drop-shadow(4px 0 0 rgba(0, 240, 255, 0.85)) saturate(1.8)" }}
+                      >
+                        <Image
+                          src={HERO_CLINICIANS[activeClinicianIndex].image}
+                          alt=""
+                          width={600}
+                          height={600}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                    </>
+                  )}
 
                   {/* Telemetry HUD overlay badge */}
                   <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 flex items-center gap-2 shadow-md z-20">
@@ -371,7 +403,7 @@ export function FeaturesHero() {
                       <button
                         key={idx}
                         type="button"
-                        onClick={() => setActiveClinicianIndex(idx)}
+                        onClick={() => triggerClinicianSwap(idx)}
                         className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                           idx === activeClinicianIndex
                             ? "w-4 bg-teal-600"
@@ -384,7 +416,7 @@ export function FeaturesHero() {
                 </div>
 
                 {/* Attending Physician Profile Banner */}
-                <div className="p-3 rounded-xl bg-white text-slate-900 flex items-center justify-between border border-slate-200 shadow-xs transition-all duration-300">
+                <div className="p-3 rounded-xl bg-white text-slate-900 flex items-center justify-between gap-3 border border-slate-200 shadow-xs transition-all duration-300">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="h-9 w-9 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs transition-all duration-300">
                       {HERO_CLINICIANS[activeClinicianIndex].initials}
@@ -398,7 +430,7 @@ export function FeaturesHero() {
                           {HERO_CLINICIANS[activeClinicianIndex].role}
                         </span>
                       </div>
-                      <span className="text-[10px] text-slate-500 block truncate transition-all duration-300">
+                      <span className="text-[10px] text-slate-500 block leading-snug transition-all duration-300">
                         {HERO_CLINICIANS[activeClinicianIndex].title}
                       </span>
                     </div>

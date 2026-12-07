@@ -24,14 +24,11 @@ provider "aws" {
 module "networking" {
   source = "../../modules/networking"
 
-  vpc_cidr             = var.vpc_cidr
-  environment          = "development"
-  project_name         = "healthnova"
-  public_subnet_cidrs  = ["10.2.1.0/24"]
-  app_subnet_cidrs     = ["10.2.10.0/24"]
-  data_subnet_cidrs    = ["10.2.20.0/24"]
-  enable_nat_gateway   = false # Cost saving in dev
-  single_nat_gateway   = true
+  vpc_cidr                  = var.vpc_cidr
+  environment               = "development"
+  public_subnet_cidrs       = ["10.2.1.0/24"]
+  app_private_subnet_cidrs  = ["10.2.10.0/24"]
+  data_private_subnet_cidrs = ["10.2.20.0/24"]
 }
 
 module "firewall" {
