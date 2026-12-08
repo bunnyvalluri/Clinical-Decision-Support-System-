@@ -13,7 +13,6 @@ import {
   Activity,
   CheckCircle2,
   Sliders,
-  Sparkles,
   Terminal,
   UserCheck,
 } from "lucide-react";
@@ -32,21 +31,21 @@ export function AboutHero() {
   ];
 
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 bg-gradient-to-b from-slate-50/90 via-white to-slate-50/40 border-b border-slate-200">
+    <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 bg-linear-to-b from-slate-50/90 via-white to-slate-50/40 border-b border-slate-200">
       {/* Precision subtle engineering grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:32px_32px] opacity-40 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_30%,#000_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px] opacity-40 mask-[radial-gradient(ellipse_75%_55%_at_50%_30%,#000_65%,transparent_100%)]"
       />
 
       {/* Atmospheric clinical gradient orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-1/4 h-[550px] w-[550px] rounded-full bg-teal-500/10 blur-3xl"
+        className="pointer-events-none absolute -top-28 right-1/4 h-137.5 w-137.5 rounded-full bg-teal-500/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -left-24 h-[500px] w-[500px] rounded-full bg-sky-500/8 blur-3xl"
+        className="pointer-events-none absolute top-1/3 -left-24 h-125 w-125 rounded-full bg-sky-500/8 blur-3xl"
       />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
@@ -72,7 +71,7 @@ export function AboutHero() {
             <div className="space-y-2">
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-tight sm:leading-[1.08]">
                 Precision Intelligence at the{" "}
-                <span className="bg-gradient-to-r from-teal-700 via-emerald-600 to-cyan-700 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-teal-700 via-emerald-600 to-cyan-700 bg-clip-text text-transparent">
                   Point of Care
                 </span>
               </h1>
@@ -146,14 +145,14 @@ export function AboutHero() {
                   >
                     <div className="flex items-center gap-1.5 text-teal-700 mb-1">
                       <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider truncate">
+                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider leading-tight">
                         {item.label}
                       </span>
                     </div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black text-slate-950 font-mono tracking-tight truncate">
+                    <div className="text-sm sm:text-base font-black text-slate-950 font-mono tracking-tight leading-tight">
                       {item.value}
                     </div>
-                    <div className="text-[9px] sm:text-[10px] text-slate-500 font-medium truncate mt-0.5">
+                    <div className="text-[9px] sm:text-[10px] text-slate-500 font-medium leading-tight mt-0.5">
                       {item.sub}
                     </div>
                   </div>
@@ -279,7 +278,7 @@ export function AboutHero() {
                     {/* Calibrated Risk Bar */}
                     <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden border border-slate-200">
                       <div
-                        className="bg-gradient-to-r from-amber-500 via-rose-500 to-red-600 h-2 rounded-full transition-all duration-500"
+                        className="bg-linear-to-r from-amber-500 via-rose-500 to-red-600 h-2 rounded-full transition-all duration-500"
                         style={{ width: "85%" }}
                       />
                     </div>
@@ -331,8 +330,8 @@ export function AboutHero() {
                         onClick={() => setSignedOff(true)}
                         className="w-full py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm hover:shadow-teal-900/10"
                       >
-                        <UserCheck className="h-3.5 w-3.5" />
-                        <span>Authorize 1-Hour Sepsis Bundle (Attending Sign-Off)</span>
+                        <UserCheck className="h-3.5 w-3.5 shrink-0" />
+                        <span>Authorize 1-Hour Sepsis Bundle</span>
                       </button>
                     )}
                   </div>
